@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PecahNominal — Split Dana Otomatis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="logo">⬡ PecahNominal</div>
+    <nav>
+      <button class="nav-btn active" onclick="showTab('generator')">Generator</button>
+      <button class="nav-btn" onclick="showTab('history')">Riwayat <span id="history-badge" class="badge hidden">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB: GENERATOR -->
+    <section id="tab-generator" class="tab active">
+      <div class="hero">
+        <h1>Split Dana<br /><span class="accent">Otomatis & Acak</span></h1>
+        <p class="sub">Pecah nominal besar menjadi bagian-bagian ganjil di bawah batas tertentu, total selalu tepat.</p>
+      </div>
+
+      <div class="card form-card">
+        <div class="form-grid">
+          <div class="field">
+            <label>Total Nominal (Rp)</label>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="text" id="total" value="350.000.000" oninput="formatInput(this)" />
+            </div>
+            <span class="hint" id="total-hint">= 350 juta</span>
+          </div>
+          <div class="field">
+            <label>Maks Per Bagian (Rp)</label>
+            <div class="input-wrap">
+              <span class="prefix">Rp</span>
+              <input type="text" id="maxval" value="40.000.000" oninput="formatInput(this)" />
+            </div>
+            <span class="hint" id="maxval-hint">= 40 juta</span>
+          </div>
+          <div class="field">
+            <label>Jumlah Bagian</label>
+            <select id="parts">
+              <option value="auto">Otomatis</option>
+              <option value="9">9 bagian</option>
+              <option value="10">10 bagian</option>
+              <option value="11">11 bagian</option>
+              <option value="12">12 bagian</option>
+              <option value="13">13 bagian</option>
+              <option value="14">14 bagian</option>
+              <option value="15">15 bagian</option>
+              <option value="16">16 bagian</option>
+              <option value="17">17 bagian</option>
+              <option value="18">18 bagian</option>
+              <option value="20">20 bagian</option>
+            </select>
+          </div>
+          <div class="field field-action">
+            <button class="btn-primary" onclick="generate()">
+              <span class="btn-icon">⟳</span> Generate
+            </button>
+            <button class="btn-ghost" onclick="generate()">Acak Ulang</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-area" class="hidden">
+        <div class="result-header">
+          <div class="stats-row">
+            <div class="stat-pill">
+              <span class="stat-label">Total</span>
+              <span class="stat-val" id="stat-total">—</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Bagian</span>
+              <span class="stat-val" id="stat-parts">—</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Rata-rata</span>
+              <span class="stat-val" id="stat-avg">—</span>
+            </div>
+            <div class="stat-pill status" id="stat-status">
+              <span class="stat-val">✓ Tepat</span>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-sm" onclick="saveHistory()">+ Simpan Riwayat</button>
+            <button class="btn-sm" onclick="exportExcel()">↓ Export Excel</button>
+            <button class="btn-sm" onclick="exportPDF()">↓ Export PDF</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="result-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Keterangan</th>
+                <th class="num">Nominal</th>
+                <th>Tipe</th>
+              </tr>
+            </thead>
+            <tbody id="result-body"></tbody>
+            <tfoot id="result-foot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: HISTORY -->
+    <section id="tab-history" class="tab">
+      <div class="history-header">
+        <h2>Riwayat Pecahan</h2>
+        <button class="btn-ghost btn-sm" onclick="clearHistory()">Hapus Semua</button>
+      </div>
+      <div id="history-list">
+        <div class="empty-state">Belum ada riwayat tersimpan.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>PecahNominal &copy; 2025</span>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
